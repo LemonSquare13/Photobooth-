@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snapbooth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Snapbooth</h1>
+  <main>
+    <section class="booth">
+      <div class="screen">
+        <video id="video" autoplay playsinline muted></video>
+        <div id="count" aria-live="assertive"></div>
+        <div id="flash"></div>
+      </div>
+      <p id="status" role="status">Start the camera to begin.</p>
+      <div class="row" id="filters" aria-label="Filter">
+        <button data-filter="none" aria-pressed="true">Natural</button>
+        <button data-filter="mono" aria-pressed="false">Mono</button>
+        <button data-filter="sepia" aria-pressed="false">Sepia</button>
+        <button data-filter="warm" aria-pressed="false">Warm</button>
+      </div>
+      <div class="row">
+        <label>Photos
+          <select id="shots"><option>3</option><option selected>4</option></select>
+        </label>
+        <label>Frame
+          <input type="color" id="frame" value="#ffffff">
+        </label>
+        <label>Caption
+          <input type="text" id="caption" maxlength="24" value="Good times">
+        </label>
+      </div>
+      <button id="shoot" class="primary">Start camera</button>
+    </section>
+    <section class="output">
+      <canvas id="strip" width="600" height="1800" aria-label="Your photo strip"></canvas>
+      <button id="save" class="primary" disabled>Download strip</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
